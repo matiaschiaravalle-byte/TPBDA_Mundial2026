@@ -5,8 +5,8 @@ Entrega 9: App de consola en Python para ABM de op.Club usando los SPs de Entreg
 
 import pyodbc
 
-# Cambiar SERVER si usás instancia nombrada (ej: "localhost\\SQLEXPRESS")
-SERVER = "localhost"
+
+SERVER = r"localhost\SQLEXPRESS"
 DATABASE = "Mundial2026"
 
 
