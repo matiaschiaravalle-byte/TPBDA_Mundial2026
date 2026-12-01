@@ -61,3 +61,10 @@ INNER JOIN op.Seleccion s ON s.IdSeleccion = pl.IdSeleccion
 INNER JOIN op.Pais pa ON pa.IdPais = s.IdPais
 GROUP BY pa.Nombre;
 GO
+
+-- Usuario de solo lectura para Metabase (el login metabase_bi se crea una vez a nivel servidor)
+IF SUSER_ID('metabase_bi') IS NOT NULL AND DATABASE_PRINCIPAL_ID('metabase_bi') IS NULL
+    CREATE USER metabase_bi FOR LOGIN metabase_bi;
+IF DATABASE_PRINCIPAL_ID('metabase_bi') IS NOT NULL
+    GRANT SELECT ON SCHEMA::rpt TO metabase_bi;
+GO
